@@ -2,9 +2,6 @@
 	"sea_level": 0,
 	"disable_mob_generation": true,
 	"legacy_random_source": true,
-	"default_block": {
-		"id": "minecraft:crying_obsidian"
-	},
 	"default_fluid": {
 		"id": "minecraft:air"
 	},
@@ -27,13 +24,23 @@
 					"type": "minecraft:mul",
 					"left": 0.64,
 					"right": {
-						"type": "minecraft:interpolated",
+						"type": "minecraft:upscale",
 						"input": {
 							"type": "minecraft:blend_density",
 							"input": "minecraft:end/sloped_cheese"
 						},
-						"cell_size_xz": 8,
-						"cell_size_y": 4
+						"x": {
+							"cell_size": 8,
+							"mode": "interpolate_linear"
+						},
+						"y": {
+							"cell_size": 4,
+							"mode": "interpolate_linear"
+						},
+						"z": {
+							"cell_size": 8,
+							"mode": "interpolate_linear"
+						}
 					}
 				}
 			},

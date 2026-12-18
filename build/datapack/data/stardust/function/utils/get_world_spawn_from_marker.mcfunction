@@ -1,8 +1,8 @@
 
 #> stardust:utils/get_world_spawn_from_marker
 #
-# @within	stardust:v4.5.2/load/confirm_load
-#			stardust:v4.5.2/minute
+# @within	stardust:v4.5.3/load/confirm_load
+#			stardust:v4.5.3/minute
 #
 
 # Store world spawn position

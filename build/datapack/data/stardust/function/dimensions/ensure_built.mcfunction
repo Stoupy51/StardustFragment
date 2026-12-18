@@ -1,8 +1,8 @@
 
 #> stardust:dimensions/ensure_built
 #
-# @within	stardust:v4.5.2/load/confirm_load
-#			stardust:v4.5.2/minute
+# @within	stardust:v4.5.3/load/confirm_load
+#			stardust:v4.5.3/minute
 #			stardust:mobs/ultimate_dragon/finish_death_at_entity 20s [ scheduled ]
 #
 

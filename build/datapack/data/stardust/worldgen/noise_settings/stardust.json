@@ -1,7 +1,4 @@
 {
-	"default_block": {
-		"id": "minecraft:blue_concrete"
-	},
 	"default_fluid": {
 		"id": "minecraft:water",
 		"properties": {
@@ -26,7 +23,7 @@
 					"type": "minecraft:mul",
 					"left": 0.64,
 					"right": {
-						"type": "minecraft:interpolated",
+						"type": "minecraft:upscale",
 						"input": {
 							"type": "minecraft:blend_density",
 							"input": {
@@ -69,8 +66,18 @@
 								}
 							}
 						},
-						"cell_size_xz": 4,
-						"cell_size_y": 4
+						"x": {
+							"cell_size": 4,
+							"mode": "interpolate_linear"
+						},
+						"y": {
+							"cell_size": 4,
+							"mode": "interpolate_linear"
+						},
+						"z": {
+							"cell_size": 4,
+							"mode": "interpolate_linear"
+						}
 					}
 				}
 			},
@@ -2228,6 +2235,12 @@
 							"axis": "y"
 						}
 					}
+				}
+			},
+			{
+				"type": "minecraft:block",
+				"result_state": {
+					"id": "minecraft:blue_concrete"
 				}
 			}
 		]

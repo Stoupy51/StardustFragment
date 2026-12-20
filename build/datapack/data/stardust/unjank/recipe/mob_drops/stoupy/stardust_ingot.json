@@ -1,0 +1,7 @@
+{
+	"category": "stewbeet:mob_drops",
+	"slots": {
+		"mob": {"source": {"type": "unjank:item","item": {"id": "minecraft:zombie_head","components": {"minecraft:item_name": "Stoupy","minecraft:item_model": "stardust:stoupegg","minecraft:lore": [{"translate": "stardust.player_kill_required","fallback": "Player kill required","color": "gray","italic": false},{"translate": "stardust.chance","fallback": "Chance","color": "gray","italic": false,"extra": [{"text": ": ","color": "aqua","extra": ["50%"]}]},{"translate": "stardust.amount_per_drop","fallback": "Amount per drop","color": "gray","italic": false,"extra": [{"text": ": ","color": "aqua","extra": ["1-8"]}]},{"translate": "stardust.summoner_of_the_stouparmy_mini_boss","fallback": "Summoner of the StoupArmy mini-boss","italic": false,"color": "white"},["",{"text": "ꀁ","color": "white","italic": false,"font": "stardust:tooltip"},[{"text":"뀁","italic": false,"color": "white","font": "stardust:tooltip"}, {"translate": "stardust_fragment","fallback": "Stardust Fragment"}]]]}}}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_ingot"]},"count": 1}
+	}
+}

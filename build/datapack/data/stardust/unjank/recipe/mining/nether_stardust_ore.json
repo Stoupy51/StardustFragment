@@ -2,7 +2,7 @@
 	"category": "stewbeet:mining",
 	"slots": {
 		"input": {"source": {"type": "unjank:loot","loot": ["stardust:i/nether_stardust_ore"]}},
-		"context": {"source": {"type": "unjank:item","item": {"id": "minecraft:diamond_pickaxe","components": {"minecraft:lore": ["Without Silk Touch","Base drops: 1-3"]}}}},
+		"context": {"source": {"type": "unjank:item","item": {"id": "minecraft:diamond_pickaxe","components": {"minecraft:lore": [{"translate": "stardust.without_silk_touch","fallback": "Without Silk Touch","color": "gray","italic": false},{"translate": "stardust.base_drops","fallback": "Base drops","color": "gray","italic": false,"extra": [{"text": ": ","color": "aqua","extra": ["1-3"]}]}]}}}},
 		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_ingot"]},"count": 1}
 	}
 }

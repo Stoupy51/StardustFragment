@@ -1,0 +1,7 @@
+{
+	"category": "stewbeet:mob_drops",
+	"slots": {
+		"mob": {"source": {"type": "unjank:item","item": {"id": "minecraft:zombie_head","components": {"minecraft:item_name": "Ultimate Dragon","minecraft:item_model": "stardust:ultimate_dragon_egg","minecraft:lore": [["",{"text": "ꀁ","color": "white","italic": false,"font": "stardust:tooltip"},[{"text":"뀁","italic": false,"color": "white","font": "stardust:tooltip"}, {"translate": "stardust_fragment","fallback": "Stardust Fragment"}]]]}}}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/octuple_compressed_cobblestone"]},"count": 1}
+	}
+}

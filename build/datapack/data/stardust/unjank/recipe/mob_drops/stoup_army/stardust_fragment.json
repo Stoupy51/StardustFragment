@@ -1,0 +1,7 @@
+{
+	"category": "stewbeet:mob_drops",
+	"slots": {
+		"mob": {"source": {"type": "unjank:item","item": {"id": "minecraft:zombie_head","components": {"minecraft:item_name": "Stoup Army","minecraft:item_model": "minecraft:wolf_spawn_egg","minecraft:lore": [{"translate": "stardust.player_kill_required","fallback": "Player kill required","color": "gray","italic": false},{"translate": "stardust.amount_per_drop","fallback": "Amount per drop","color": "gray","italic": false,"extra": [{"text": ": ","color": "aqua","extra": ["0-15"]}]},{"translate": "stardust.looting_bonus_per_level","fallback": "Looting bonus per level","color": "gray","italic": false,"extra": [{"text": ": ","color": "aqua","extra": ["0-15"]}]}]}}}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_fragment"]},"count": 1}
+	}
+}

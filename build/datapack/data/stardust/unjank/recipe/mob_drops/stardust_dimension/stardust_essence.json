@@ -1,0 +1,7 @@
+{
+	"category": "stewbeet:mob_drops",
+	"slots": {
+		"mob": {"source": {"type": "unjank:item","item": {"id": "minecraft:zombie_head","components": {"minecraft:item_name": "Stardust Soldier or Evoker","minecraft:item_model": "stardust:stardust_soldier","minecraft:lore": [{"translate": "stardust.chance_per_roll","fallback": "Chance per roll","color": "gray","italic": false,"extra": [{"text": ": ","color": "aqua","extra": ["1/10"]}]},["",{"text": "ꀁ","color": "white","italic": false,"font": "stardust:tooltip"},[{"text":"뀁","italic": false,"color": "white","font": "stardust:tooltip"}, {"translate": "stardust_fragment","fallback": "Stardust Fragment"}]]]}}}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_essence"]},"count": 1}
+	}
+}

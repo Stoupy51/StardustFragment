@@ -2,7 +2,7 @@
 	"category": "stewbeet:growing_seeds",
 	"slots": {
 		"input": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_seed"]}},
-		"context": {"source": {"type": "unjank:item","item": {"id": "minecraft:diamond_block","components": {"minecraft:lore": ["Grow time: 10m 0s","Base drops: 1-4"]}}}},
+		"context": {"source": {"type": "unjank:item","item": {"id": "minecraft:diamond_block","components": {"minecraft:lore": [{"translate": "stardust.grow_time_2","fallback": "Grow time","color": "gray","italic": false,"extra": [{"text": ": ","color": "aqua","extra": ["10m 0s"]}]},{"translate": "stardust.base_drops","fallback": "Base drops","color": "gray","italic": false,"extra": [{"text": ": ","color": "aqua","extra": ["1-4"]}]}]}}}},
 		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_fragment"]},"count": 1}
 	}
 }

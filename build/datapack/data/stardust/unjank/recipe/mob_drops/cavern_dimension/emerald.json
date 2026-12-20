@@ -1,0 +1,7 @@
+{
+	"category": "stewbeet:mob_drops",
+	"slots": {
+		"mob": {"source": {"type": "unjank:item","item": {"id": "minecraft:zombie_head","components": {"minecraft:item_name": "Cavern mobs","minecraft:item_model": "stardust:cavern_portal","minecraft:lore": [{"translate": "stardust.pool_rolls","fallback": "Pool rolls","color": "gray","italic": false,"extra": [{"text": ": ","color": "aqua","extra": ["1-2"]}]},{"translate": "stardust.chance_per_roll","fallback": "Chance per roll","color": "gray","italic": false,"extra": [{"text": ": ","color": "aqua","extra": ["1/132"]}]},{"translate": "stardust.this_portal_allows_access_to_a_world_full_of_caverns","fallback": "This portal allows access to a world full of caverns!","italic": false,"color": "white"},{"translate": "stardust.power_usage_20_kw","fallback": "[Power Usage: 20 kW]","italic": false,"color": "gray"},{"translate": "stardust.energy_buffer_800_kj","fallback": "[Energy Buffer: 800 kJ]","italic": false,"color": "gray"},["",{"text": "ꀁ","color": "white","italic": false,"font": "stardust:tooltip"},[{"text":"뀁","italic": false,"color": "white","font": "stardust:tooltip"}, {"translate": "stardust_fragment","fallback": "Stardust Fragment"}]]]}}}},
+		"result": {"source": {"type": "unjank:item","item": {"id": "minecraft:emerald"}},"count": 1}
+	}
+}

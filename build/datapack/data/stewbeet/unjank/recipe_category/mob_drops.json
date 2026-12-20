@@ -1,0 +1,21 @@
+{
+	"title": "Mob Drops",
+	"icon": {
+		"type": "unjank:item",
+		"item": {"id": "minecraft:zombie_head"}
+	},
+	"workstations": [],
+	"background": {
+		"texture": "stewbeet:textures/gui/unjank/pulverizing.png",
+		"texture_width": 82,
+		"texture_height": 36,
+		"u": 0,
+		"v": 0,
+		"width": 82,
+		"height": 36
+	},
+	"slots": {
+		"mob": {"role": "input","x": 1,"y": 9},
+		"result": {"role": "output","x": 61,"y": 9}
+	}
+}

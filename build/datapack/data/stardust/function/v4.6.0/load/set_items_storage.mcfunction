@@ -1,7 +1,7 @@
 
-#> stardust:v4.5.3/load/set_items_storage
+#> stardust:v4.6.0/load/set_items_storage
 #
-# @within	stardust:v4.5.3/load/confirm_load
+# @within	stardust:v4.6.0/load/confirm_load
 #
 
 # Items storage

@@ -3,7 +3,7 @@
 #
 # @executed	at @s
 #
-# @within	stardust:v4.5.3/second [ at @s ]
+# @within	stardust:v4.6.0/second [ at @s ]
 #
 
 # Check for Awakened Forge structure

@@ -1,7 +1,7 @@
 
-#> stardust:v4.5.3/second_5
+#> stardust:v4.6.0/second_5
 #
-# @within	stardust:v4.5.3/tick
+# @within	stardust:v4.6.0/tick
 #
 
 # Reset timer

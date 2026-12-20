@@ -1,0 +1,8 @@
+{
+	"category": "stewbeet:growing_seeds",
+	"slots": {
+		"input": {"source": {"type": "unjank:loot","loot": ["stardust:i/elite_stardust_seed"]}},
+		"context": {"source": {"type": "unjank:item","item": {"id": "minecraft:diamond_block","components": {"minecraft:lore": ["Grow time: 45m 0s","Base drops: 0-1"]}}}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_essence"]},"count": 1}
+	}
+}

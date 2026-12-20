@@ -1,0 +1,16 @@
+{
+	"category": "stardust:awakened_forge",
+	"slots": {
+		"input_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/original_stardust_sword"]},"count": 1},
+		"input_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/darkium_block"]},"count": 4},
+		"input_2": {"source": {"type": "unjank:item","item": {"id": "respawn_anchor","count": 1}},"count": 64},
+		"input_3": {"source": {"type": "unjank:item","item": {"id": "ink_sac","count": 1}},"count": 64},
+		"input_4": {"source": {"type": "unjank:item","item": {"id": "ink_sac","count": 1}},"count": 32},
+		"input_5": {"source": {"type": "unjank:loot","loot": ["stardust:i/ender_dragon_pearl"]},"count": 6},
+		"input_6": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust_block"]},"count": 8},
+		"input_7": {"source": {"type": "unjank:loot","loot": ["stardust:i/darkium_ingot"]},"count": 12},
+		"input_8": {"source": {"type": "unjank:loot","loot": ["stardust:i/quadruple_compressed_cobblestone"]},"count": 1},
+		"forge": {"source": {"type": "unjank:item","item": {"id": "minecraft:recovery_compass","components": {"minecraft:item_model": "stardust:awakened_stardust","minecraft:item_name": "Awakened Forge","minecraft:lore": ["Drop these stacks on the central glass:","1x Original Stardust Sword","4x Darkium Block","64x Respawn Anchor","64x Ink Sac","32x Ink Sac","6x Ender Dragon Pearl","8x Awakened Stardust Block","12x Darkium Ingot","1x Quadruple Compressed Cobblestone"]}}}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/darkium_sword"]},"count": 1}
+	}
+}

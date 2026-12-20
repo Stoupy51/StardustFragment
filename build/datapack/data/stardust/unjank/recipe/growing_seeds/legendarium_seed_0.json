@@ -1,0 +1,8 @@
+{
+	"category": "stewbeet:growing_seeds",
+	"slots": {
+		"input": {"source": {"type": "unjank:loot","loot": ["stardust:i/legendarium_seed"]}},
+		"context": {"source": {"type": "unjank:item","item": {"id": "minecraft:emerald_block","components": {"minecraft:lore": ["Grow time: 64m 0s","Base drops: 1-2"]}}}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/legendarium_fragment"]},"count": 1}
+	}
+}

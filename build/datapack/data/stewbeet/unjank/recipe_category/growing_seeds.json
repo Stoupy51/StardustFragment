@@ -1,0 +1,22 @@
+{
+	"title": "Growing Seeds",
+	"icon": {
+		"type": "unjank:item",
+		"item": {"id": "minecraft:wheat_seeds"}
+	},
+	"workstations": [],
+	"background": {
+		"texture": "stewbeet:textures/gui/unjank/harvesting.png",
+		"texture_width": 82,
+		"texture_height": 36,
+		"u": 0,
+		"v": 0,
+		"width": 82,
+		"height": 36
+	},
+	"slots": {
+		"input": {"role": "input","x": 1,"y": 1},
+		"context": {"role": "crafting_station","x": 1,"y": 19},
+		"result": {"role": "output","x": 61,"y": 10}
+	}
+}

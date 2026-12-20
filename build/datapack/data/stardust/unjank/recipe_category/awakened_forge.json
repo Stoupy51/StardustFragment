@@ -1,0 +1,35 @@
+{
+	"title": "Awakened Forge",
+	"icon": {
+		"type": "unjank:item",
+		"item": {"id": "minecraft:recovery_compass","components": {"minecraft:item_model": "stardust:awakened_stardust","minecraft:item_name": "Awakened Forge","minecraft:lore": []}}
+	},
+	"workstations": [
+		{"type": "unjank:item","item": {"id": "minecraft:recovery_compass","components": {"minecraft:item_model": "stardust:awakened_stardust","minecraft:item_name": "Awakened Forge","minecraft:lore": []}}}
+	],
+	"background": {
+		"texture": "stewbeet:textures/gui/unjank/awakened_forge.png",
+		"texture_width": 134,
+		"texture_height": 54,
+		"u": 0,
+		"v": 0,
+		"width": 134,
+		"height": 54
+	},
+	"slots": {
+		"input_0": {"role": "input","x": 1,"y": 1},
+		"input_1": {"role": "input","x": 19,"y": 1},
+		"input_2": {"role": "input","x": 37,"y": 1},
+		"input_3": {"role": "input","x": 55,"y": 1},
+		"input_4": {"role": "input","x": 1,"y": 19},
+		"input_5": {"role": "input","x": 19,"y": 19},
+		"input_6": {"role": "input","x": 37,"y": 19},
+		"input_7": {"role": "input","x": 55,"y": 19},
+		"input_8": {"role": "input","x": 1,"y": 37},
+		"input_9": {"role": "input","x": 19,"y": 37},
+		"input_10": {"role": "input","x": 37,"y": 37},
+		"input_11": {"role": "input","x": 55,"y": 37},
+		"forge": {"role": "crafting_station","x": 83,"y": 2},
+		"result": {"role": "output","x": 113,"y": 19}
+	}
+}

@@ -1,0 +1,17 @@
+{
+	"category": "stardust:awakened_forge",
+	"slots": {
+		"input_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/compacted_stardust_shard"]},"count": 4},
+		"input_1": {"source": {"type": "unjank:item","item": {"id": "bow","count": 1}},"count": 1},
+		"input_2": {"source": {"type": "unjank:item","item": {"id": "blue_stained_glass","count": 1}},"count": 4},
+		"input_3": {"source": {"type": "unjank:item","item": {"id": "arrow","count": 1}},"count": 1},
+		"input_4": {"source": {"type": "unjank:item","item": {"id": "string","count": 1}},"count": 64},
+		"input_5": {"source": {"type": "unjank:item","item": {"id": "string","count": 1}},"count": 32},
+		"input_6": {"source": {"type": "unjank:item","item": {"id": "spectral_arrow","count": 1}},"count": 1},
+		"input_7": {"source": {"type": "unjank:item","item": {"id": "lapis_block","count": 1}},"count": 4},
+		"input_8": {"source": {"type": "unjank:item","item": {"id": "tipped_arrow","count": 1}},"count": 1},
+		"input_9": {"source": {"type": "unjank:loot","loot": ["stardust:i/dragon_pearl"]},"count": 4},
+		"forge": {"source": {"type": "unjank:item","item": {"id": "minecraft:recovery_compass","components": {"minecraft:item_model": "stardust:awakened_stardust","minecraft:item_name": "Awakened Forge","minecraft:lore": ["Drop these stacks on the central glass:","4x Compacted Stardust Shard","1x Bow","4x Blue Stained Glass","1x Arrow","64x String","32x String","1x Spectral Arrow","4x Lapis Block","1x Tipped Arrow","4x Dragon Pearl"]}}}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_bow"]},"count": 1}
+	}
+}

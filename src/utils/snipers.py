@@ -1,7 +1,7 @@
 
 # ruff: noqa: E501
 # Imports
-from stewbeet import *  # type: ignore
+from stewbeet import DamageType, Mem, set_json_encoder, write_function, write_load_file, write_tag
 
 from ..definitions.additions.equipments import SNIPER_BULLETS
 
@@ -32,24 +32,21 @@ scoreboard objectives add {ns}.sniper_cooldown dummy
 execute if items entity @s weapon.mainhand *[custom_data~{{{ns}:{{sniper:{{}}}}}}] run function {ns}:utils/snipers/right_click
 """)
 
-	# Get bullet damage
-	def get_bullet_damage_function(bullet_type: str) -> tuple[str, str, str]:
+	for bullet_type, damage in reversed(SNIPER_BULLETS.items()):
 		if bullet_type.startswith("minecraft:"):
 			item: str = bullet_type
 		else:
 			item = f"*[custom_data~{{{ns}:{{{bullet_type}:true}}}}]"
-		return (
-			f"execute if score #bullet_damage {ns}.data matches 0 if items entity @s container.* {item} run "
-			f"scoreboard players set #bullet_damage {ns}.data {SNIPER_BULLETS[bullet_type]}"
-		), (
-			f"execute if score #bullet_damage {ns}.data matches {SNIPER_BULLETS[bullet_type]} run "
-			f"advancement grant @s only {ns}:visible/stuff/bullets/{bullet_type.replace('minecraft:', '')}"
-		), (
-			f"execute if score #bullet_damage {ns}.data matches {SNIPER_BULLETS[bullet_type]} "
-			f"unless entity @s[gamemode=creative] run clear @s {item} 1"
+		bullet_id: str = bullet_type.removeprefix("minecraft:")
+		write_function(f"{ns}:utils/snipers/select_bullet",
+			f"execute if items entity @s container.* {item} run return run function {ns}:utils/snipers/bullets/{bullet_id}"
 		)
-	adv_and_lines: list[tuple[str, str, str]] = [get_bullet_damage_function(bullet) for bullet in SNIPER_BULLETS][::-1]
-	all_get_lines: str = "\n".join([x[0] for x in adv_and_lines] + [x[1] for x in adv_and_lines] + [x[2] for x in adv_and_lines])
+		write_function(f"{ns}:utils/snipers/bullets/{bullet_id}", f"""
+advancement grant @s only {ns}:visible/adventure/bullets/{bullet_id}
+execute unless entity @s[gamemode=creative] run clear @s {item} 1
+return {damage}
+""")
+	write_function(f"{ns}:utils/snipers/select_bullet", "return 0")
 
 	# Main right click function
 	write_function(f"{ns}:utils/snipers/right_click", f"""
@@ -65,8 +62,7 @@ execute store result score @s {ns}.sniper_cooldown run data get storage {ns}:tem
 scoreboard players operation @s {ns}.sniper_cooldown += #global_tick {ns}.data
 
 # Get bullet damage
-scoreboard players set #bullet_damage {ns}.data 0
-{all_get_lines}
+execute store result score #bullet_damage {ns}.data run function {ns}:utils/snipers/select_bullet
 execute if score #bullet_damage {ns}.data matches 0 if entity @s[gamemode=creative] run scoreboard players set #bullet_damage {ns}.data 1
 execute if score #bullet_damage {ns}.data matches 0 run return run playsound minecraft:block.note_block.didgeridoo ambient @s
 

@@ -1,0 +1,7 @@
+{
+	"category": "simplenergy:pulverizer",
+	"slots": {
+		"input": {"source": {"type": "unjank:loot","loot": ["stardust:i/impure_stardust_essence"]}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust"]},"count": 6}
+	}
+}

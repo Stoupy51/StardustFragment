@@ -1,0 +1,7 @@
+{
+	"category": "simplenergy:pulverizer",
+	"slots": {
+		"input": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_essence"]}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_ingot"]},"count": 8}
+	}
+}

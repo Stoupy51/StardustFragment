@@ -1,0 +1,15 @@
+{
+	"category": "smithed.crafter:crafter",
+	"slots": {
+		"grid_0_0": {"source": {"type": "unjank:item","item": {"id": "barrel","count": 1}}},
+		"grid_0_1": {"source": {"type": "unjank:item","item": {"id": "crafter","count": 1}}},
+		"grid_0_2": {"source": {"type": "unjank:item","item": {"id": "barrel","count": 1}}},
+		"grid_1_0": {"source": {"type": "unjank:item","item": {"id": "observer","count": 1}}},
+		"grid_1_1": {"source": {"type": "unjank:item","item": {"id": "amethyst_shard","count": 1}}},
+		"grid_1_2": {"source": {"type": "unjank:item","item": {"id": "observer","count": 1}}},
+		"grid_2_0": {"source": {"type": "unjank:item","item": {"id": "diamond_pickaxe","count": 1}}},
+		"grid_2_1": {"source": {"type": "unjank:item","item": {"id": "diamond_axe","count": 1}}},
+		"grid_2_2": {"source": {"type": "unjank:item","item": {"id": "diamond_shovel","count": 1}}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/quarry_lv1"]},"count": 1}
+	}
+}

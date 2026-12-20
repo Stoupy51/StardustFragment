@@ -1,0 +1,15 @@
+{
+	"category": "smithed.crafter:crafter",
+	"slots": {
+		"grid_0_0": {"source": {"type": "unjank:item","item": {"id": "breeze_rod","count": 1}}},
+		"grid_0_1": {"source": {"type": "unjank:item","item": {"id": "breeze_rod","count": 1}}},
+		"grid_0_2": {"source": {"type": "unjank:item","item": {"id": "breeze_rod","count": 1}}},
+		"grid_1_0": {"source": {"type": "unjank:item","item": {"id": "breeze_rod","count": 1}}},
+		"grid_1_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/compacted_stardust_shard"]}},
+		"grid_1_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/compacted_stardust_shard"]}},
+		"grid_2_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/compacted_stardust_shard"]}},
+		"grid_2_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/compacted_stardust_shard"]}},
+		"grid_2_2": {"source": {"type": "unjank:item","item": {"id": "nether_star","count": 1}}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/starlight_infuser"]},"count": 1}
+	}
+}

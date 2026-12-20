@@ -1,0 +1,8 @@
+{
+	"category": "smithed.crafter:crafter",
+	"slots": {
+		"grid_0_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/dragon_pearl"]}},
+		"grid_1_0": {"source": {"type": "unjank:item","item": {"id": "stick","count": 1}}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/home_travel_staff"]},"count": 1}
+	}
+}

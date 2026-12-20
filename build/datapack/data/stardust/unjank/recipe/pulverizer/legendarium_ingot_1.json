@@ -1,0 +1,7 @@
+{
+	"category": "simplenergy:pulverizer",
+	"slots": {
+		"input": {"source": {"type": "unjank:loot","loot": ["stardust:i/legendarium_block"]}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/legendarium_ingot"]},"count": 8}
+	}
+}

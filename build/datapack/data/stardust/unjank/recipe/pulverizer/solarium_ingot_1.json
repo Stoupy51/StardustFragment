@@ -1,0 +1,7 @@
+{
+	"category": "simplenergy:pulverizer",
+	"slots": {
+		"input": {"source": {"type": "unjank:loot","loot": ["stardust:i/solarium_block"]}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/solarium_ingot"]},"count": 8}
+	}
+}

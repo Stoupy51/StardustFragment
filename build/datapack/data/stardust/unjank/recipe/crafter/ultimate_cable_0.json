@@ -1,0 +1,15 @@
+{
+	"category": "smithed.crafter:crafter",
+	"slots": {
+		"grid_0_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/compacted_stardust_shard"]}},
+		"grid_0_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/legendarium_ingot"]}},
+		"grid_0_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/compacted_stardust_shard"]}},
+		"grid_1_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/solarium_ingot"]}},
+		"grid_1_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust_cable"]}},
+		"grid_1_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/darkium_ingot"]}},
+		"grid_2_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/compacted_stardust_shard"]}},
+		"grid_2_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_core"]}},
+		"grid_2_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/compacted_stardust_shard"]}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/ultimate_cable"]},"count": 1}
+	}
+}

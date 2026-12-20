@@ -1,0 +1,15 @@
+{
+	"category": "smithed.crafter:crafter",
+	"slots": {
+		"grid_0_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/sextuple_compressed_cobblestone"]}},
+		"grid_0_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/sextuple_compressed_cobblestone"]}},
+		"grid_0_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/sextuple_compressed_cobblestone"]}},
+		"grid_1_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/sextuple_compressed_cobblestone"]}},
+		"grid_1_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/sextuple_compressed_cobblestone"]}},
+		"grid_1_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/sextuple_compressed_cobblestone"]}},
+		"grid_2_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/sextuple_compressed_cobblestone"]}},
+		"grid_2_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/sextuple_compressed_cobblestone"]}},
+		"grid_2_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/sextuple_compressed_cobblestone"]}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/septuple_compressed_cobblestone"]},"count": 1}
+	}
+}

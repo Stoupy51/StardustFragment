@@ -1,0 +1,15 @@
+{
+	"category": "smithed.crafter:crafter",
+	"slots": {
+		"grid_0_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_core"]}},
+		"grid_0_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_core"]}},
+		"grid_0_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_core"]}},
+		"grid_1_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/ultimate_frame"]}},
+		"grid_1_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust_battery"]}},
+		"grid_1_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/ultimate_frame"]}},
+		"grid_2_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/ultimate_shard"]}},
+		"grid_2_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/ultimate_shard"]}},
+		"grid_2_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/ultimate_shard"]}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/ultimate_battery"]},"count": 1}
+	}
+}

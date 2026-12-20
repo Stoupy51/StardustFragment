@@ -1,0 +1,15 @@
+{
+	"category": "smithed.crafter:crafter",
+	"slots": {
+		"grid_0_0": {"source": {"type": "unjank:item","item": {"id": "warped_fungus","count": 1}}},
+		"grid_0_1": {"source": {"type": "unjank:item","item": {"id": "warped_fungus","count": 1}}},
+		"grid_0_2": {"source": {"type": "unjank:item","item": {"id": "warped_fungus","count": 1}}},
+		"grid_1_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_essence"]}},
+		"grid_1_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/quarry_lv1"]}},
+		"grid_1_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_essence"]}},
+		"grid_2_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/triple_compressed_cobblestone"]}},
+		"grid_2_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/triple_compressed_cobblestone"]}},
+		"grid_2_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/triple_compressed_cobblestone"]}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/quarry_lv2"]},"count": 1}
+	}
+}

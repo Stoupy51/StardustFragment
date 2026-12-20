@@ -1,0 +1,15 @@
+{
+	"category": "smithed.crafter:crafter",
+	"slots": {
+		"grid_0_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust_frame"]}},
+		"grid_0_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust_frame"]}},
+		"grid_0_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust_frame"]}},
+		"grid_1_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/ender_dragon_pearl"]}},
+		"grid_1_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_furnace_generator"]}},
+		"grid_1_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/ender_dragon_pearl"]}},
+		"grid_2_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust_block"]}},
+		"grid_2_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust_block"]}},
+		"grid_2_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust_block"]}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust_furnace_generator"]},"count": 1}
+	}
+}

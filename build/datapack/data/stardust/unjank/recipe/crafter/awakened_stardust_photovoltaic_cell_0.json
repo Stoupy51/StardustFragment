@@ -1,0 +1,15 @@
+{
+	"category": "smithed.crafter:crafter",
+	"slots": {
+		"grid_0_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust"]}},
+		"grid_0_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust"]}},
+		"grid_0_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust"]}},
+		"grid_1_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_photovoltaic_cell"]}},
+		"grid_1_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_photovoltaic_cell"]}},
+		"grid_1_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_photovoltaic_cell"]}},
+		"grid_2_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust"]}},
+		"grid_2_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust"]}},
+		"grid_2_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust"]}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust_photovoltaic_cell"]},"count": 1}
+	}
+}

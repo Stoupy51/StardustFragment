@@ -1,0 +1,15 @@
+{
+	"category": "smithed.crafter:crafter",
+	"slots": {
+		"grid_0_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_essence"]}},
+		"grid_0_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_essence"]}},
+		"grid_0_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_essence"]}},
+		"grid_1_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/dog_excrement"]}},
+		"grid_1_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/diamond_seed"]}},
+		"grid_1_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/dog_excrement"]}},
+		"grid_2_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_frame"]}},
+		"grid_2_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_frame"]}},
+		"grid_2_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_frame"]}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/growth_accelerator"]},"count": 1}
+	}
+}

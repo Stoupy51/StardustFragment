@@ -1,0 +1,7 @@
+{
+	"category": "furnace_nbt_recipes:smelting",
+	"slots": {
+		"input": {"source": {"type": "unjank:loot","loot": ["stardust:i/ender_stardust_ore"]}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/stardust_essence"]},"count": 1}
+	}
+}

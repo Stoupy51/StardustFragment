@@ -1,0 +1,13 @@
+{
+	"category": "smithed.crafter:crafter",
+	"slots": {
+		"grid_0_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/ultimate_shard"]}},
+		"grid_0_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/ultimate_shard"]}},
+		"grid_1_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust_block"]}},
+		"grid_1_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust_block"]}},
+		"grid_2_0": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust_block"]}},
+		"grid_2_1": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust_block"]}},
+		"grid_2_2": {"source": {"type": "unjank:loot","loot": ["stardust:i/awakened_stardust_block"]}},
+		"result": {"source": {"type": "unjank:loot","loot": ["stardust:i/item_magnet"]},"count": 1}
+	}
+}

@@ -17,5 +17,6 @@ execute unless data storage stardust:temp dialog.actions[0] run playsound minecr
 execute unless data storage stardust:temp dialog.actions[0] run return run tellraw @s {"translate":"stardust_fragment_no_other_players_are_currently_connected_to_te","fallback":"[Stardust Fragment] No other players are currently connected to teleport to.","color":"red"}
 
 # Show dialog
+scoreboard players enable @s stardust.wormhole
 function stardust:utils/wormhole_potion/show_dialog with storage stardust:temp dialog
 

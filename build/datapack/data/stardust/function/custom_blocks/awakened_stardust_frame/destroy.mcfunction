@@ -8,7 +8,8 @@
 #
 
 # Replace the item with the custom one
-execute as @n[type=item,nbt={Item:{id:"minecraft:redstone_block"}},distance=..1] run function stardust:custom_blocks/awakened_stardust_frame/replace_item
+function stardust:custom_blocks/_drop/find {host:"minecraft:redstone_block"}
+execute as @e[type=item,tag=stardust.drop,distance=..16] run function stardust:custom_blocks/awakened_stardust_frame/replace_item
 
 # Decrease count scores
 scoreboard players remove #total_custom_blocks stardust.data 1

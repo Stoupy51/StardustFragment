@@ -1,7 +1,7 @@
 
 #> stardust:utils/keep_energy
 #
-# @executed	as @n[type=item,nbt={Item:{id:"minecraft:warped_hyphae"}},distance=..1]
+# @executed	as @e[type=item,tag=stardust.drop,distance=..16]
 #
 # @within	stardust:custom_blocks/stardust_battery/replace_item
 #			stardust:custom_blocks/awakened_stardust_battery/replace_item

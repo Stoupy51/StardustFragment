@@ -1189,6 +1189,7 @@
 	"stardust_fragment_teleportation_cancelled_because_you_moved": "[Stardust Fragment] Teleportation cancelled because you moved!",
 	"stardust_fragment_the_stardust_dungeon_couldnt_be_built_somethin": "[Stardust Fragment] The Stardust Dungeon couldn't be built. Something blocked the '/forceload' command in stardust:dungeon",
 	"stardust_fragment_the_ultimate_dimension_couldnt_be_built_someth": "[Stardust Fragment] The Ultimate Dimension couldn't be built. Something blocked the '/forceload' command in stardust:ultimate",
+	"stardust_fragment_this_player_cannot_be_reached_right_now": "[Stardust Fragment] This player cannot be reached right now.",
 	"stardust_fragment_you_have_already_reached_the_maximum_number_of": "[Stardust Fragment] You have already reached the maximum number of Life Crystals!",
 	"stardust_frame": "Stardust Frame",
 	"stardust_furnace_generator": "Stardust Furnace Generator",

@@ -9,9 +9,14 @@
 # Get player username for macro
 execute at @s run tag @e[type=item,distance=..3] add stardust.temp
 execute at @s run loot spawn ~ ~ ~ loot stardust:player_head
-data modify storage stardust:temp player_name set from entity @n[type=item,tag=!stardust.temp,distance=..3] Item.components."minecraft:profile".name
+execute at @s run data modify storage stardust:temp player_name set from entity @n[type=item,tag=!stardust.temp,distance=..3] Item.components."minecraft:profile".name
 execute at @s run kill @e[type=item,tag=!stardust.temp,distance=..3]
 execute at @s run tag @e[type=item,tag=stardust.temp,distance=..3] remove stardust.temp
+
+# Give the player a number on their first time
+execute unless score @s stardust.player_id matches 1.. run scoreboard players add #last_player_id stardust.data 1
+execute unless score @s stardust.player_id matches 1.. run scoreboard players operation @s stardust.player_id = #last_player_id stardust.data
+execute store result storage stardust:temp player_id int 1 run scoreboard players get @s stardust.player_id
 
 # Prepare action
 data modify storage stardust:temp element set value {"label":[],"action":{}}

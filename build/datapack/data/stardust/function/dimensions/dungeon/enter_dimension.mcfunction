@@ -10,6 +10,3 @@
 tag @s add stardust.is_in_dungeon
 gamemode adventure @s[gamemode=survival]
 
-# Increment score of players in dungeon
-scoreboard players add #players_in_dungeon stardust.data 1
-

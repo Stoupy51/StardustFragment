@@ -1,7 +1,7 @@
 
 #> stardust:calls/update_energy_lore/macro
 #
-# @executed	as @n[type=item,nbt={Item:{id:"minecraft:warped_hyphae"}},distance=..1]
+# @executed	as @e[type=item,tag=stardust.drop,distance=..16]
 #
 # @within	stardust:calls/update_energy_lore/main with storage stardust:temp macro
 #

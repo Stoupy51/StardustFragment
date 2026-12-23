@@ -1,7 +1,7 @@
 
 #> stardust:custom_blocks/elite_stardust_seed/is_fully_grown
 #
-# @executed	as @n[type=item,nbt={Item:{id:"minecraft:moss_carpet"}},distance=..1]
+# @executed	as @e[type=item,tag=stardust.drop,distance=..16]
 #
 # @within	stardust:custom_blocks/elite_stardust_seed/replace_item
 #

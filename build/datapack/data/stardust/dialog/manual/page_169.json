@@ -55,7 +55,8 @@
 				{"text": "0##","hover_event": {"action": "show_text","value": [{"translate": "stardust.key_that_allows_access_to_the_stardust_dungeon","fallback": "Key that allows access to the Stardust Dungeon.","color": "yellow"},[{"text":"\n","color": "gray"}, {"translate": "stardust.obtained_by_defeating_the_stardust_pillar_boss","fallback": "Obtained by defeating the Stardust Pillar boss"}],[{"text":"\n","color": "gray"}, {"translate": "stardust.once_used_the_key_will_be_consumed","fallback": "Once used, the key will be consumed"}],[{"text":"\n","color": "gray"}, {"translate": "stardust.inside_the_dungeon_face_challenging_enemies_and_traps","fallback": "Inside the dungeon, face challenging enemies and traps"}],[{"text":"\n","color": "gray"}, {"translate": "stardust.to_earn_valuable_rewards","fallback": "to earn valuable rewards"}]]}},
 				{"text": "0##","hover_event": {"action": "show_text","value": [{"translate": "stardust_pillar","fallback": "Stardust Pillar","color": "yellow"},[{"text":"\n","color": "gray"}, {"translate": "stardust.click_to_open_this_page","fallback": "Click to open this page"}]]},"click_event": {"action": "show_dialog","dialog": "stardust:manual/page_176"}},
 				{"text": "0","hover_event": {"action": "show_text","value": [{"translate": "stardust_dungeon_portal","fallback": "Stardust Dungeon Portal","color": "yellow"},[{"text":"\n","color": "gray"}, {"translate": "stardust.click_to_open_this_page","fallback": "Click to open this page"}]]},"click_event": {"action": "show_dialog","dialog": "stardust:manual/page_82"}},
-				"\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+				"\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+				{"text": "                                 ","font": "minecraft:default"}
 			],
 			"width": 140
 		}

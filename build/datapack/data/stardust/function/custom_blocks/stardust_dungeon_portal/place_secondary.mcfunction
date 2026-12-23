@@ -34,6 +34,7 @@ function energy:v1/api/init_machine
 # Make the block have infinite energy if applicable
 execute if score #infinite_energy stardust.data matches 1 run tag @s add stardust.infinite_energy
 scoreboard players reset #infinite_energy stardust.data
+tag @s add stardust.forceloads_cleaned
 
 # Add tag for loop every second
 tag @s add stardust.second

@@ -10,6 +10,10 @@ scoreboard objectives add stardust.bow_shoot minecraft.used:minecraft.bow
 # Ender Pearl detection
 scoreboard objectives add stardust.ender_pearl minecraft.used:minecraft.ender_pearl
 
+# Wormhole Potion: a dialog button runs with the permissions of the player, so it picks its target by number through a trigger
+scoreboard objectives add stardust.wormhole trigger {"translate": "stardust.wormhole_potion","fallback": "Wormhole Potion"}
+scoreboard objectives add stardust.player_id dummy
+
 # Travel Staff Logic
 scoreboard objectives add stardust.travel_staff_cooldown dummy
 scoreboard objectives add stardust.travel_x dummy

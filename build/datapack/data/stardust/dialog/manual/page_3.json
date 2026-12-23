@@ -27,7 +27,8 @@
 				[{"text":" ","font": "minecraft:default","color": "black"}, {"translate": "stardust.items_in_stardust_fragment","fallback": "items in Stardust Fragment."}],
 				"\n\n",
 				{"text": "W#X","font": "stardust:manual"},
-				"\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+				"\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+				{"text": "                                 ","font": "minecraft:default"}
 			],
 			"width": 140
 		}

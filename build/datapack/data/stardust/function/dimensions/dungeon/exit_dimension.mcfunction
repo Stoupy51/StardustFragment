@@ -1,9 +1,9 @@
 
 #> stardust:dimensions/dungeon/exit_dimension
 #
-# @executed	as the player & at current position
+# @executed	at @s
 #
-# @within	stardust:advancements/changed_dimension
+# @within	stardust:v4.6.0/second [ at @s ]
 #
 
 # Remove is_in_dungeon tag and change to survival mode
@@ -12,7 +12,4 @@ gamemode survival @s[gamemode=adventure]
 
 # Remove bossbar just in case
 bossbar set stardust:stardust_guardian players
-
-# Decrement score of players in dungeon
-scoreboard players remove #players_in_dungeon stardust.data 1
 

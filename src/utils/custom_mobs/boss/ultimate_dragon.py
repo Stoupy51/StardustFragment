@@ -305,7 +305,7 @@ execute as @a[distance=..200] unless score @s {ns}.boss_music > #global_second {
 
 # Prevent entities to go too far away
 execute in {ns}:ultimate positioned 0 100 0 as @e[distance=256..1000] on vehicle run tp @s 0 100 0
-execute in {ns}:ultimate positioned 0 100 0 run tp @e[distance=256..1000] 0 100 0
+execute in {ns}:ultimate positioned 0 100 0 run tp @e[tag=!{ns}.portal_chunk,distance=256..1000] 0 100 0
 """)
 	write_function(f"{ns}:mobs/ultimate_dragon/schedule_tick", f"""
 # Decrease tick counter and run tick function
@@ -323,7 +323,7 @@ execute store result bossbar {ns}:ultimate_dragon value run data get entity @s H
 execute at @e[tag={ns}.mob_entity,tag={ns}.dead_slave] run particle minecraft:soul ~ ~ ~ 5 5 5 0.05 25 force @a[distance=..200]
 
 # Replace fire so it doesn't last long
-execute at @a[distance=..200] run fill ~-16 ~-16 ~-16 ~16 ~16 ~16 minecraft:fire[age=15] replace minecraft:fire
+execute at @a[distance=..200] run fill ~-15 ~-15 ~-15 ~15 ~15 ~15 minecraft:fire[age=15] replace minecraft:fire
 
 # Handle attack cooldown
 execute as @e[tag={ns}.dragon,scores={{{ns}.attack_cooldown=-{ATTACK_COOLDOWN}..}}] at @s run function {ns}:mobs/ultimate_dragon/common/handle_attack_cooldown

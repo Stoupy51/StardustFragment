@@ -256,6 +256,34 @@ playsound entity.villager.no ambient @s
 
 	# Wormhole Potion
 	title: str = json.dumps(item_id_to_text_component("wormhole_potion"))
+	write_load_file(f"""
+# Wormhole Potion: a dialog button runs with the permissions of the player, so it picks its target by number through a trigger
+scoreboard objectives add {ns}.wormhole trigger {title}
+scoreboard objectives add {ns}.player_id dummy
+""", prepend=True)
+	write_advancement(f"{ns}:technical/wormhole", {
+		"criteria": {
+			"requirement": {
+				"trigger": "minecraft:tick",
+				"conditions": {
+					"player": {
+						"type": "minecraft:entity_scores",
+						"entity": "this",
+						"scores": {f"{ns}.wormhole": {"min": 1}}
+					}
+				}
+			}
+		},
+		"rewards": {
+			"function": f"{ns}:advancements/wormhole"
+		}
+	})
+	write_function(f"{ns}:advancements/wormhole", f"""
+# Revoke advancement, teleport and reset score
+advancement revoke @s only {ns}:technical/wormhole
+execute if items entity @s weapon.* *[custom_data~{{{ns}:{{wormhole_potion:true}}}}] run function {ns}:utils/wormhole_potion/teleport
+scoreboard players set @s {ns}.wormhole 0
+""")
 	write_function(f"{ns}:advancements/right_click", f"""
 # If holding a wormhole potion, handle it
 execute if items entity @s weapon.* *[custom_data~{{{ns}:{{wormhole_potion:true}}}}] run function {ns}:utils/wormhole_potion/right_click
@@ -272,15 +300,21 @@ execute unless data storage {ns}:temp dialog.actions[0] run playsound minecraft:
 execute unless data storage {ns}:temp dialog.actions[0] run return run tellraw @s {{"text":"[Stardust Fragment] No other players are currently connected to teleport to.","color":"red"}}
 
 # Show dialog
+scoreboard players enable @s {ns}.wormhole
 function {ns}:utils/wormhole_potion/show_dialog with storage {ns}:temp dialog
 """)
 	write_function(f"{ns}:utils/wormhole_potion/add_to_actions", f"""
 # Get player username for macro
 execute at @s run tag @e[type=item,distance=..3] add {ns}.temp
 execute at @s run loot spawn ~ ~ ~ loot {ns}:player_head
-data modify storage {ns}:temp player_name set from entity @n[type=item,tag=!{ns}.temp,distance=..3] Item.components."minecraft:profile".name
+execute at @s run data modify storage {ns}:temp player_name set from entity @n[type=item,tag=!{ns}.temp,distance=..3] Item.components."minecraft:profile".name
 execute at @s run kill @e[type=item,tag=!{ns}.temp,distance=..3]
 execute at @s run tag @e[type=item,tag={ns}.temp,distance=..3] remove {ns}.temp
+
+# Give the player a number on their first time
+execute unless score @s {ns}.player_id matches 1.. run scoreboard players add #last_player_id {ns}.data 1
+execute unless score @s {ns}.player_id matches 1.. run scoreboard players operation @s {ns}.player_id = #last_player_id {ns}.data
+execute store result storage {ns}:temp player_id int 1 run scoreboard players get @s {ns}.player_id
 
 # Prepare action
 data modify storage {ns}:temp element set value {{"label":[],"action":{{}}}}
@@ -297,17 +331,24 @@ function {ns}:utils/wormhole_potion/set_teleport_command with storage {ns}:temp
 data modify storage {ns}:temp dialog.actions append from storage {ns}:temp element
 """)
 	write_function(f"{ns}:utils/wormhole_potion/set_teleport_command", f"""
-$data modify storage {ns}:temp element.action.command set value 'function {ns}:utils/wormhole_potion/teleport_to {{"name":"$(player_name)"}}'
+$data modify storage {ns}:temp element.action.command set value "trigger {ns}.wormhole set $(player_id)"
 """)
 	write_function(f"{ns}:utils/wormhole_potion/show_dialog", r"""
 $dialog show @s {"type":"minecraft:multi_action","columns":3,"exit_action":{"label":{"translate":"gui.back"},"width":200},"title":$(title),"actions":$(actions)}
 """)
-	write_function(f"{ns}:utils/wormhole_potion/teleport_to", f"""
+	write_function(f"{ns}:utils/wormhole_potion/teleport", f"""
+# Teleport to selected player
+scoreboard players operation #player_id {ns}.data = @s {ns}.wormhole
+execute as @a if score @s {ns}.player_id = #player_id {ns}.data run tag @s add {ns}.temp
+execute store success score #success {ns}.data run tp @s @p[tag={ns}.temp]
+tag @a remove {ns}.temp
+
+# Message if the player left or died since the dialog opened
+execute if score #success {ns}.data matches 0 run playsound minecraft:entity.villager.no ambient @s
+execute if score #success {ns}.data matches 0 run return run tellraw @s {{"text":"[Stardust Fragment] This player cannot be reached right now.","color":"red"}}
+
 # Slow falling effect to avoid fall damage
 effect give @s minecraft:slow_falling 3 255 true
-
-# Teleport to selected player
-$tp @s $(name)
 
 # Feedback
 execute at @s run particle minecraft:portal ~ ~1 ~ 1 1 1 0 2500

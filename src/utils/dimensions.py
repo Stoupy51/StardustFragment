@@ -204,9 +204,6 @@ advancement revoke @s only {ns}:technical/changed_dimension
 
 # If in stardust:dungeon, and in survival mode, and no is_in_dungeon tag, move to adventure mode
 execute if dimension {ns}:dungeon if entity @s[gamemode=survival,tag=!{ns}.is_in_dungeon] run function {ns}:dimensions/dungeon/enter_dimension
-
-# Do the opposite
-execute unless dimension {ns}:dungeon if entity @s[tag={ns}.is_in_dungeon] run function {ns}:dimensions/dungeon/exit_dimension
 """)
 
 	# Enter dimension function
@@ -214,9 +211,6 @@ execute unless dimension {ns}:dungeon if entity @s[tag={ns}.is_in_dungeon] run f
 # Add is_in_dungeon tag and change to adventure mode
 tag @s add {ns}.is_in_dungeon
 gamemode adventure @s[gamemode=survival]
-
-# Increment score of players in dungeon
-scoreboard players add #players_in_dungeon {ns}.data 1
 """)
 
 	# Exit dimension function
@@ -227,15 +221,15 @@ gamemode survival @s[gamemode=adventure]
 
 # Remove bossbar just in case
 bossbar set {ns}:stardust_guardian players
-
-# Decrement score of players in dungeon
-scoreboard players remove #players_in_dungeon {ns}.data 1
 """)
 
 	# Loop in dungeon (to remove unexpected mobs, and enter portal)
 	write_versioned_function("second", f"""
+# Give survival mode back to players out of the dungeon (checked here since a respawn does not trigger changed_dimension)
+execute as @a[tag={ns}.is_in_dungeon] at @s unless dimension {ns}:dungeon run function {ns}:dimensions/dungeon/exit_dimension
+
 # Stardust dungeon loop
-execute if score #players_in_dungeon {ns}.data matches 1.. in {ns}:dungeon run function {ns}:dimensions/dungeon/second
+execute in {ns}:dungeon if entity @a[tag={ns}.is_in_dungeon,distance=0..] run function {ns}:dimensions/dungeon/second
 """)
 	write_function(f"{ns}:dimensions/dungeon/second", f"""
 # Kill unwanted entities in the dungeon

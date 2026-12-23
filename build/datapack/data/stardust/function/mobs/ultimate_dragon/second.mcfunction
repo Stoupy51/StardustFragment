@@ -37,5 +37,5 @@ execute as @a[distance=..200] unless score @s stardust.boss_music > #global_seco
 
 # Prevent entities to go too far away
 execute in stardust:ultimate positioned 0 100 0 as @e[distance=256..1000] on vehicle run tp @s 0 100 0
-execute in stardust:ultimate positioned 0 100 0 run tp @e[distance=256..1000] 0 100 0
+execute in stardust:ultimate positioned 0 100 0 run tp @e[tag=!stardust.portal_chunk,distance=256..1000] 0 100 0
 

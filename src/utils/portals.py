@@ -167,6 +167,47 @@ scoreboard players set #teleporting {ns}.data 1
 playsound minecraft:block.portal.trigger ambient @s ~ ~ ~ 0.5
 """)
 
+	# Destination chunks: a marker in each one holds its forceload for 10 seconds, whatever happens to the player or the portal
+	load_chunks: str = "\n".join(
+		f"execute positioned ~{x} 0 ~{z} run function {ns}:dimensions/portals/load_chunk"
+		for x in range(-48, 49, 16) for z in range(-48, 49, 16)
+	)
+	write_function(f"{ns}:dimensions/portals/load_destination", f"""
+{load_chunks}
+
+# Restart the countdown of every chunk of the area, including those another portal loaded
+execute positioned ~ 0 ~ run scoreboard players set @e[type=marker,tag={ns}.portal_chunk,distance=..90] {ns}.data 10
+""")
+	write_function(f"{ns}:dimensions/portals/load_chunk", f"""
+# A chunk that is already forceloaded belongs to something else (a quarry, an admin), so it gets no marker
+execute store success score #success {ns}.data run forceload add ~ ~
+execute if score #success {ns}.data matches 1 run summon marker ~ ~ ~ {{Tags:["{ns}.portal_chunk"]}}
+""")
+	write_versioned_function("second", f"""
+# Unload the destination chunks of portals once their countdown ends
+execute as @e[type=marker,tag={ns}.portal_chunk] at @s run function {ns}:dimensions/portals/unload_chunk
+""")
+	write_function(f"{ns}:dimensions/portals/unload_chunk", f"""
+# A marker summoned in a chunk still generating was out of reach of @e when the countdown was set
+execute unless score @s {ns}.data matches 0.. run scoreboard players set @s {ns}.data 10
+
+scoreboard players remove @s {ns}.data 1
+execute if score @s {ns}.data matches 1.. run return 0
+forceload remove ~ ~
+kill @s
+""")
+	write_function(f"{ns}:dimensions/portals/clean_forceloads", f"""
+# Worlds can hold leftover forceloads around a portal, on both sides, that no marker will ever remove: clean them once per portal
+tag @s add {ns}.forceloads_cleaned
+execute in minecraft:overworld run forceload remove ~-50 ~-50 ~50 ~50
+$execute in {ns}:$(dimension) run forceload remove ~-50 ~-50 ~50 ~50
+
+# Give back the forceloads still in use
+function {ns}:dimensions/ensure_built
+execute at @e[tag={ns}.force_load_quarry] run forceload add ~ ~
+execute at @e[type=marker,tag={ns}.portal_chunk] run forceload add ~ ~
+""")
+
 	# For each portal,
 	for dimension, data in PORTALS.items():
 		portal: str = data["item"]
@@ -177,10 +218,13 @@ playsound minecraft:block.portal.trigger ambient @s ~ ~ ~ 0.5
 # Make the block have infinite energy if applicable
 execute if score #infinite_energy {ns}.data matches 1 run tag @s add {ns}.infinite_energy
 scoreboard players reset #infinite_energy {ns}.data
+tag @s add {ns}.forceloads_cleaned
 """)
 
 		# Write second function
 		write_function(f"{ns}:custom_blocks/{portal}/second", f"""
+execute unless entity @s[tag={ns}.forceloads_cleaned] run function {ns}:dimensions/portals/clean_forceloads {{"dimension":"{dimension}"}}
+
 # Energy checks
 execute if score @s[tag=!{ns}.infinite_energy] energy.storage < @s {ns}.energy_rate run return 0
 scoreboard players operation @s[tag=!{ns}.infinite_energy] energy.storage -= @s {ns}.energy_rate
@@ -191,8 +235,8 @@ particle {particle}
 # If there is a player standing on the portal, handle it
 scoreboard players set #teleporting {ns}.data 0
 execute positioned ~ ~1 ~ as @a[distance=..1] at @s run function {ns}:dimensions/portals/handle_player {{"portal":"{portal}"}}
-execute if score #teleporting {ns}.data matches 1 if dimension minecraft:overworld in {ns}:{dimension} run forceload add ~-50 ~-50 ~50 ~50
-execute if score #teleporting {ns}.data matches 1 if dimension {ns}:{dimension} in minecraft:overworld run forceload add ~-50 ~-50 ~50 ~50
+execute if score #teleporting {ns}.data matches 1 if dimension minecraft:overworld in {ns}:{dimension} run function {ns}:dimensions/portals/load_destination
+execute if score #teleporting {ns}.data matches 1 if dimension {ns}:{dimension} in minecraft:overworld run function {ns}:dimensions/portals/load_destination
 """)
 		# Write teleport player function
 		write_function(f"{ns}:custom_blocks/{portal}/teleport_player", f"""
@@ -204,12 +248,9 @@ particle {particle}00
 # If unable, create a new one in the destination dimension (excluding overworld)
 execute unless function {ns}:custom_blocks/{portal}/find_teleporter if dimension minecraft:overworld in {ns}:{dimension} run function {ns}:custom_blocks/{portal}/create_teleporter
 
-# Stop function if not able to teleport (adding 1 to teleportation to try again a second later)
+# Stop function if not able to teleport (keeping the destination loaded and adding 1 to teleportation to try again a second later)
+execute unless score @s {ns}.teleported matches 1 run scoreboard players set #teleporting {ns}.data 1
 execute unless score @s {ns}.teleported matches 1 run return run scoreboard players add @s {ns}.teleportation 1
-
-# Unforceload (still old location context here)
-execute if dimension minecraft:overworld in {ns}:{dimension} run forceload remove ~-50 ~-50 ~50 ~50
-execute if dimension {ns}:{dimension} in minecraft:overworld run forceload remove ~-50 ~-50 ~50 ~50
 
 # Teleported sound and particles (x100)
 execute at @s run playsound minecraft:block.portal.travel ambient @a[distance=..25] ~ ~ ~ 0.3

@@ -3,6 +3,7 @@
 #
 # @within	stardust:v4.6.0/load/confirm_load
 #			stardust:v4.6.0/minute
+#			stardust:dimensions/portals/clean_forceloads
 #			stardust:mobs/ultimate_dragon/finish_death_at_entity 20s [ scheduled ]
 #
 

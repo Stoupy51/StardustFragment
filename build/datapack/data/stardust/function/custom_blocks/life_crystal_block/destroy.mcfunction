@@ -16,7 +16,8 @@ execute unless entity @n[type=item,nbt={Item:{id:"minecraft:glass"}},distance=..
 
 
 # Replace the item with the custom one
-execute as @n[type=item,nbt={Item:{id:"minecraft:glass"}},distance=..1] run function stardust:custom_blocks/life_crystal_block/replace_item
+function stardust:custom_blocks/_drop/find {host:"minecraft:glass"}
+execute as @e[type=item,tag=stardust.drop,distance=..16] run function stardust:custom_blocks/life_crystal_block/replace_item
 
 # Decrease count scores
 scoreboard players remove #total_custom_blocks stardust.data 1

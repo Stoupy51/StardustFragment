@@ -1,0 +1,60 @@
+
+#> stardust:dimensions/portals/load_chunk
+#
+# @executed	positioned ~-48 0 ~-48
+#
+# @within	stardust:dimensions/portals/load_destination [ positioned ~-48 0 ~-48 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-48 0 ~-32 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-48 0 ~-16 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-48 0 ~0 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-48 0 ~16 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-48 0 ~32 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-48 0 ~48 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-32 0 ~-48 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-32 0 ~-32 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-32 0 ~-16 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-32 0 ~0 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-32 0 ~16 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-32 0 ~32 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-32 0 ~48 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-16 0 ~-48 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-16 0 ~-32 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-16 0 ~-16 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-16 0 ~0 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-16 0 ~16 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-16 0 ~32 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~-16 0 ~48 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~0 0 ~-48 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~0 0 ~-32 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~0 0 ~-16 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~0 0 ~0 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~0 0 ~16 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~0 0 ~32 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~0 0 ~48 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~16 0 ~-48 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~16 0 ~-32 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~16 0 ~-16 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~16 0 ~0 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~16 0 ~16 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~16 0 ~32 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~16 0 ~48 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~32 0 ~-48 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~32 0 ~-32 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~32 0 ~-16 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~32 0 ~0 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~32 0 ~16 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~32 0 ~32 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~32 0 ~48 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~48 0 ~-48 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~48 0 ~-32 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~48 0 ~-16 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~48 0 ~0 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~48 0 ~16 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~48 0 ~32 ]
+#			stardust:dimensions/portals/load_destination [ positioned ~48 0 ~48 ]
+#
+
+# A chunk that is already forceloaded belongs to something else (a quarry, an admin), so it gets no marker
+execute store success score #success stardust.data run forceload add ~ ~
+execute if score #success stardust.data matches 1 run summon marker ~ ~ ~ {Tags:["stardust.portal_chunk"]}
+

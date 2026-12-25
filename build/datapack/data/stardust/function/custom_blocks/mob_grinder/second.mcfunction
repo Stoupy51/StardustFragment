@@ -14,6 +14,5 @@ data modify entity @s item.components."minecraft:item_model" set value "stardust
 scoreboard players remove @s energy.storage 100
 
 # Kill mobs in front of the grinder
-execute positioned ^ ^ ^3 as @e[type=#stardust:mob_grinder,tag=!global.ignore,tag=!global.ignore.kill,tag=!stardust.stardust_pillar,distance=..4] at @s run loot spawn ~ ~ ~ kill @s
 execute positioned ^ ^ ^3 run kill @e[type=#stardust:mob_grinder,tag=!global.ignore,tag=!global.ignore.kill,tag=!stardust.stardust_pillar,distance=..4]
 

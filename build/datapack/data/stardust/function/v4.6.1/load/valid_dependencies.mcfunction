@@ -1,12 +1,12 @@
 
-#> stardust:v4.6.0/load/valid_dependencies
+#> stardust:v4.6.1/load/valid_dependencies
 #
-# @within	stardust:v4.6.0/load/secondary
-#			stardust:v4.6.0/load/valid_dependencies 1t replace [ scheduled ]
+# @within	stardust:v4.6.1/load/secondary
+#			stardust:v4.6.1/load/valid_dependencies 1t replace [ scheduled ]
 #
 
 # Waiting for a player to get the game version, but stop function if no player found
-execute unless entity @p run return run schedule function stardust:v4.6.0/load/valid_dependencies 1t replace
+execute unless entity @p run return run schedule function stardust:v4.6.1/load/valid_dependencies 1t replace
 execute store result score #game_version stardust.data run data get entity @p DataVersion
 
 # Check if the game version is supported
@@ -33,6 +33,8 @@ execute if score #dependency_error stardust.data matches 1 if score #smart_ore_g
 execute if score #dependency_error stardust.data matches 1 if score #smart_ore_generation.major load.status matches 1 if score #smart_ore_generation.minor load.status matches 7 unless score #smart_ore_generation.patch load.status matches 5.. run tellraw @a [{"text":"- ","color":"gold","click_event":{"action":"open_url","url":"https://github.com/Stoupy51/SmartOreGeneration"}}, {"translate":"stardust.smart_ore_generation_v1_7_5","fallback":"[Smart Ore Generation (v1.7.5+)]"}]
 execute if score #dependency_error stardust.data matches 1 unless score $bs.block.major load.status matches 4.. run tellraw @a [{"text":"- ","color":"gold","click_event":{"action":"open_url","url":"https://github.com/mcbookshelf/bookshelf/releases"}}, {"translate":"stardust.bookshelf_block_v4_3_0","fallback":"[Bookshelf Block (v4.3.0+)]"}]
 execute if score #dependency_error stardust.data matches 1 if score $bs.block.major load.status matches 4 unless score $bs.block.minor load.status matches 3.. run tellraw @a [{"text":"- ","color":"gold","click_event":{"action":"open_url","url":"https://github.com/mcbookshelf/bookshelf/releases"}}, {"translate":"stardust.bookshelf_block_v4_3_0","fallback":"[Bookshelf Block (v4.3.0+)]"}]
+execute if score #dependency_error stardust.data matches 1 unless score $bs.hitbox.major load.status matches 4.. run tellraw @a [{"text":"- ","color":"gold","click_event":{"action":"open_url","url":"https://github.com/mcbookshelf/bookshelf/releases"}}, {"translate":"stardust.bookshelf_hitbox_v4_3_0","fallback":"[Bookshelf Hitbox (v4.3.0+)]"}]
+execute if score #dependency_error stardust.data matches 1 if score $bs.hitbox.major load.status matches 4 unless score $bs.hitbox.minor load.status matches 3.. run tellraw @a [{"text":"- ","color":"gold","click_event":{"action":"open_url","url":"https://github.com/mcbookshelf/bookshelf/releases"}}, {"translate":"stardust.bookshelf_hitbox_v4_3_0","fallback":"[Bookshelf Hitbox (v4.3.0+)]"}]
 execute if score #dependency_error stardust.data matches 1 unless score $bs.move.major load.status matches 4.. run tellraw @a [{"text":"- ","color":"gold","click_event":{"action":"open_url","url":"https://github.com/mcbookshelf/bookshelf/releases"}}, {"translate":"stardust.bookshelf_move_v4_3_0","fallback":"[Bookshelf Move (v4.3.0+)]"}]
 execute if score #dependency_error stardust.data matches 1 if score $bs.move.major load.status matches 4 unless score $bs.move.minor load.status matches 3.. run tellraw @a [{"text":"- ","color":"gold","click_event":{"action":"open_url","url":"https://github.com/mcbookshelf/bookshelf/releases"}}, {"translate":"stardust.bookshelf_move_v4_3_0","fallback":"[Bookshelf Move (v4.3.0+)]"}]
 execute if score #dependency_error stardust.data matches 1 unless score $bs.raycast.major load.status matches 4.. run tellraw @a [{"text":"- ","color":"gold","click_event":{"action":"open_url","url":"https://github.com/mcbookshelf/bookshelf/releases"}}, {"translate":"stardust.bookshelf_raycast_v4_3_0","fallback":"[Bookshelf Raycast (v4.3.0+)]"}]
@@ -43,5 +45,5 @@ execute if score #dependency_error stardust.data matches 1 unless score #simplen
 execute if score #dependency_error stardust.data matches 1 if score #simplenergy.major load.status matches 2 unless score #simplenergy.minor load.status matches 4.. run tellraw @a [{"text":"- ","color":"gold","click_event":{"action":"open_url","url":"https://modrinth.com/datapack/simplenergy"}}, {"translate":"stardust.simplenergy_v2_4_0","fallback":"[SimplEnergy (v2.4.0+)]"}]
 
 # Load Stardust Fragment
-execute if score #game_version stardust.data matches 1.. if score #mcload_error stardust.data matches 0 if score #dependency_error stardust.data matches 0 run function stardust:v4.6.0/load/confirm_load
+execute if score #game_version stardust.data matches 1.. if score #mcload_error stardust.data matches 0 if score #dependency_error stardust.data matches 0 run function stardust:v4.6.1/load/confirm_load
 

@@ -10,6 +10,10 @@
 tag @s add stardust.dying_model
 tag @s remove stardust.mob_model
 
+# Peaceful removes monsters without killing them, which gives no boss reward
+execute store result score #difficulty stardust.data run difficulty
+execute store success score #vanished stardust.data if score #difficulty stardust.data matches 0 unless data storage stardust:temp entity_data.Health
+
 # Set dyed color to red
 data modify entity @s item.components."minecraft:dyed_color" set value [1.0,0.5,0.5]
 

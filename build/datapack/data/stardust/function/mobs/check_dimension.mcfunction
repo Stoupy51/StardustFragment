@@ -3,7 +3,7 @@
 #
 # @executed	at @s
 #
-# @within	stardust:v4.6.0/second [ at @s ]
+# @within	stardust:v4.6.1/second [ at @s ]
 #
 
 # Mark as checked
@@ -14,5 +14,4 @@ execute if dimension stardust:cavern run return run function stardust:mobs/conve
 execute if dimension stardust:celestial run return run function stardust:mobs/convert/celestial
 execute if dimension stardust:stardust run return run function stardust:mobs/convert/stardust
 execute if dimension stardust:dungeon run return run function stardust:mobs/convert/dungeon
-execute if dimension stardust:ultimate run return run function stardust:mobs/convert/ultimate
 

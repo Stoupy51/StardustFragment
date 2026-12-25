@@ -14,8 +14,9 @@ tag @s remove stardust.update_health
 attribute @s minecraft:step_height base set 16.0
 effect give @s minecraft:jump_boost 10 4 true
 
-# Always on world surface
-execute positioned over world_surface run tp @s ~ ~ ~
+# Back to the surface when stuck in a block or fallen into the void, where the block test fails too
+execute store success score #free stardust.data anchored eyes positioned ^ ^ ^ unless block ~ ~ ~ #bs.hitbox:is_full_cube_collision
+execute if score #free stardust.data matches 0 run function stardust:mobs/stoupy/rescue
 
 # Particles
 particle enchant ~ ~ ~ 2 2 2 0 10

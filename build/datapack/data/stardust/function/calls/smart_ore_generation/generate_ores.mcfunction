@@ -7,7 +7,7 @@
 # Generate Life Crystal Block (x2.5)
 scoreboard players set #dimension smart_ore_generation.data -1
 execute if dimension minecraft:overworld run scoreboard players set #dimension smart_ore_generation.data 0
-execute if dimension minecraft:nether run scoreboard players set #dimension smart_ore_generation.data 1
+execute if dimension minecraft:the_nether run scoreboard players set #dimension smart_ore_generation.data 1
 execute if dimension stardust:cavern run scoreboard players set #dimension smart_ore_generation.data 2
 scoreboard players set #min_height smart_ore_generation.data -32
 scoreboard players set #max_height smart_ore_generation.data 50

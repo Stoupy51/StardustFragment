@@ -7,9 +7,6 @@
 #			stardust:custom_blocks/_groups/minecraft_barrel
 #
 
-# ItemIO compatibility
-function #itemio:calls/container/destroy
-
 # If has force load module, stop force loading
 function stardust:quarry/stop_force_load
 

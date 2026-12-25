@@ -1,7 +1,7 @@
 
-#> stardust:v4.6.0/load/confirm_load
+#> stardust:v4.6.1/load/confirm_load
 #
-# @within	stardust:v4.6.0/load/valid_dependencies
+# @within	stardust:v4.6.1/load/valid_dependencies
 #
 
 # Bow shooting detection
@@ -103,6 +103,9 @@ team add stardust.blue
 team modify stardust.red color red
 team modify stardust.blue color blue
 
+# Next Y layer of each growth accelerator, relative to it
+scoreboard objectives add stardust.growth_layer dummy
+
 # Score for energy usage or generation
 scoreboard objectives add stardust.energy_rate dummy
 
@@ -118,7 +121,7 @@ scoreboard objectives add stardust.forge_timer dummy
 
 
 # Confirm load
-tellraw @a[tag=convention.debug] {"translate":"stardust.loaded_stardust_fragment_v4_6_0","fallback":"[Loaded Stardust Fragment v4.6.0]","color":"green"}
+tellraw @a[tag=convention.debug] {"translate":"stardust.loaded_stardust_fragment_v4_6_1","fallback":"[Loaded Stardust Fragment v4.6.1]","color":"green"}
 scoreboard players set #stardust.loaded load.status 1
-function stardust:v4.6.0/load/set_items_storage
+function stardust:v4.6.1/load/set_items_storage
 

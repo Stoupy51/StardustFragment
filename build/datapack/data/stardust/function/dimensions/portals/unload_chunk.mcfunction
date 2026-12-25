@@ -3,7 +3,7 @@
 #
 # @executed	as @e[type=marker,tag=stardust.portal_chunk] & at @s
 #
-# @within	stardust:v4.6.0/second [ as @e[type=marker,tag=stardust.portal_chunk] & at @s ]
+# @within	stardust:v4.6.1/second [ as @e[type=marker,tag=stardust.portal_chunk] & at @s ]
 #
 
 # A marker summoned in a chunk still generating was out of reach of @e when the countdown was set

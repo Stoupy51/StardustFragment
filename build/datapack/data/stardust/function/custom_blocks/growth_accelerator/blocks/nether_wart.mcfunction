@@ -1,7 +1,7 @@
 
 #> stardust:custom_blocks/growth_accelerator/blocks/nether_wart
 #
-# @executed	positioned ~10 ~10 ~10
+# @executed	as @e[type=item_display,tag=stardust.growth_accelerator,scores={stardust.growth_layer=-10..}] & at @s
 #
 # @within	stardust:custom_blocks/growth_accelerator/layer_z
 #

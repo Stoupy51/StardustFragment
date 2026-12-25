@@ -19,12 +19,9 @@ scoreboard players reset @s stardust.data
 playsound minecraft:block.beacon.activate block @a[distance=..50]
 particle minecraft:happy_villager ~ ~ ~ 5 5 5 1 125 normal @a[distance=..50]
 
-# Accelerate growth in a 10x10 area
-scoreboard players set #count_y stardust.data 21
-execute positioned ~10 ~10 ~10 run function stardust:custom_blocks/growth_accelerator/layer_y
-scoreboard players reset #count_x
-scoreboard players reset #count_y
-scoreboard players reset #count_z
+# Accelerate growth in a 21x21x21 area, one Y layer per second from top to bottom
+scoreboard players set @s stardust.growth_layer 10
+schedule function stardust:custom_blocks/growth_accelerator/grow_layers 1s replace
 
 # Launch a signal for data packs that want their custom seed to be compatible.
 function #stardust:calls/growth_accelerator

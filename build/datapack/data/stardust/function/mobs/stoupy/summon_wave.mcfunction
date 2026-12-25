@@ -4,7 +4,7 @@
 # @executed	as @e[type=item_display,tag=...] & at @s
 #
 # @within	stardust:mobs/loop/display
-#			stardust:advancements/consume_stoupegg [ positioned over world_surface run ]
+#			stardust:advancements/consume_stoupegg
 #
 
 # Summon 4 wolves around Stoupy

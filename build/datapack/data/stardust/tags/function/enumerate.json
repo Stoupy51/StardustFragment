@@ -1,6 +1,6 @@
 {
 	"values": [
 		"#stardust:dependencies",
-		"stardust:v4.6.0/load/enumerate"
+		"stardust:v4.6.1/load/enumerate"
 	]
 }

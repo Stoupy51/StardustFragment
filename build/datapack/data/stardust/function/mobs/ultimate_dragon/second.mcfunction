@@ -35,7 +35,10 @@ kill @e[tag=stardust.short_lived_entity,scores={stardust.data=5..}]
 execute store result score #health stardust.data run data get entity @s Health
 execute as @a[distance=..200] unless score @s stardust.boss_music > #global_second stardust.data at @s run function stardust:mobs/ultimate_dragon/try_boss_music
 
-# Prevent entities to go too far away
-execute in stardust:ultimate positioned 0 100 0 as @e[distance=256..1000] on vehicle run tp @s 0 100 0
-execute in stardust:ultimate positioned 0 100 0 run tp @e[tag=!stardust.portal_chunk,distance=256..1000] 0 100 0
+# Bring back players (with what they ride) and entities of the fight that go too far away
+execute in stardust:ultimate positioned 0 100 0 as @a[distance=256..1000] on vehicle run tp @s 0 100 0
+execute in stardust:ultimate positioned 0 100 0 run tp @a[distance=256..1000] 0 100 0
+execute in stardust:ultimate positioned 0 100 0 run tp @e[tag=stardust.dragon,distance=256..1000] 0 100 0
+execute in stardust:ultimate positioned 0 100 0 run tp @e[tag=stardust.short_lived_entity,distance=256..1000] 0 100 0
+execute in stardust:ultimate positioned 0 100 0 run tp @e[tag=stardust.ultimate_poop,distance=256..1000] 0 100 0
 

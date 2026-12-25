@@ -8,6 +8,7 @@
 
 # Remove bossbar (from all players)
 bossbar set stardust:stardust_guardian players
+execute if score #vanished stardust.data matches 1 run return 0
 
 # Reward nearby players
 loot give @a[distance=..50] loot stardust:entities/stardust_guardian

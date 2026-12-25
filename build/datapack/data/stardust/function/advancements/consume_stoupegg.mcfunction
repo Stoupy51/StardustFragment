@@ -17,13 +17,13 @@ particle minecraft:enchant ~ ~ ~ 0.5 0.5 0.5 0.5 500
 # Grant visible advancement
 advancement grant @a[distance=..128] only stardust:visible/adventure/stoup_army
 
-# Summon Stoupy at world surface
-execute positioned over world_surface run function stardust:mobs/stoupy/summon
+# Summon Stoupy
+function stardust:mobs/stoupy/summon
 
 # Summon 5 waves of ally wolves
-execute positioned over world_surface run function stardust:mobs/stoupy/summon_wave
-execute positioned over world_surface run function stardust:mobs/stoupy/summon_wave
-execute positioned over world_surface run function stardust:mobs/stoupy/summon_wave
-execute positioned over world_surface run function stardust:mobs/stoupy/summon_wave
-execute positioned over world_surface run function stardust:mobs/stoupy/summon_wave
+function stardust:mobs/stoupy/summon_wave
+function stardust:mobs/stoupy/summon_wave
+function stardust:mobs/stoupy/summon_wave
+function stardust:mobs/stoupy/summon_wave
+function stardust:mobs/stoupy/summon_wave
 

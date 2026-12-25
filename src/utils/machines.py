@@ -9,6 +9,7 @@ from stewbeet import (
 	Mem,
 	set_json_encoder,
 	write_function,
+	write_load_file,
 	write_tag,
 )
 from stouputils.io import get_root_path, json_load
@@ -175,7 +176,6 @@ data modify entity @s item.components."minecraft:item_model" set value "{working
 scoreboard players remove @s energy.storage {energy["usage"]}
 
 # Kill mobs in front of the grinder
-execute positioned ^ ^ ^3 as @e[type=#{ns}:mob_grinder,tag=!global.ignore,tag=!global.ignore.kill,tag=!{ns}.stardust_pillar,distance=..4] at @s run loot spawn ~ ~ ~ kill @s
 execute positioned ^ ^ ^3 run kill @e[type=#{ns}:mob_grinder,tag=!global.ignore,tag=!global.ignore.kill,tag=!{ns}.stardust_pillar,distance=..4]
 """)
 	json_content: JsonDict = json_load(get_root_path(__file__) + "/mob_grinder.json")
@@ -198,24 +198,31 @@ scoreboard players reset @s {ns}.data
 playsound minecraft:block.beacon.activate block @a[distance=..50]
 particle minecraft:happy_villager ~ ~ ~ 5 5 5 1 125 normal @a[distance=..50]
 
-# Accelerate growth in a 10x10 area
-scoreboard players set #count_y {ns}.data 21
-execute positioned ~10 ~10 ~10 run function {ns}:custom_blocks/growth_accelerator/layer_y
-scoreboard players reset #count_x
-scoreboard players reset #count_y
-scoreboard players reset #count_z
+# Accelerate growth in a 21x21x21 area, one Y layer per second from top to bottom
+scoreboard players set @s {ns}.growth_layer 10
+schedule function {ns}:custom_blocks/growth_accelerator/grow_layers 1s replace
 
 # Launch a signal for data packs that want their custom seed to be compatible.
 function #stardust:calls/growth_accelerator
 """)
+	write_load_file(f"""
+# Next Y layer of each growth accelerator, relative to it
+scoreboard objectives add {ns}.growth_layer dummy
+""", prepend=True)
+	remaining: str = f"@e[type=item_display,tag={ns}.growth_accelerator,scores={{{ns}.growth_layer=-10..}}]"
+	write_function(f"{ns}:custom_blocks/growth_accelerator/grow_layers", f"""
+execute as {remaining} at @s run function {ns}:custom_blocks/growth_accelerator/next_layer
+execute if entity {remaining} run schedule function {ns}:custom_blocks/growth_accelerator/grow_layers 1s replace
+""")
+	write_function(f"{ns}:custom_blocks/growth_accelerator/next_layer", f"""
+execute store result storage {ns}:temp growth.y int 1 run scoreboard players get @s {ns}.growth_layer
+scoreboard players remove @s {ns}.growth_layer 1
+function {ns}:custom_blocks/growth_accelerator/layer_y with storage {ns}:temp growth
+""")
 	write_function(f"{ns}:custom_blocks/growth_accelerator/layer_y", f"""
 # Loop through X axis
 scoreboard players set #count_x {ns}.data 21
-function {ns}:custom_blocks/growth_accelerator/layer_x
-
-# Continue to next Y layer
-scoreboard players remove #count_y {ns}.data 1
-execute if score #count_y {ns}.data matches 1.. positioned ~ ~-1 ~ run function {ns}:custom_blocks/growth_accelerator/layer_y
+$execute positioned ~10 ~$(y) ~10 run function {ns}:custom_blocks/growth_accelerator/layer_x
 """)
 	write_function(f"{ns}:custom_blocks/growth_accelerator/layer_x", f"""
 # Loop through Z axis

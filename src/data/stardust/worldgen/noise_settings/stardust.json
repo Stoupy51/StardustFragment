@@ -2230,10 +2230,7 @@
 				"then_run": {
 					"type": "minecraft:block",
 					"result_state": {
-						"id": "minecraft:blue_concrete",
-						"properties": {
-							"axis": "y"
-						}
+						"id": "minecraft:blue_concrete"
 					}
 				}
 			},

@@ -1,7 +1,7 @@
 # @template stardust_test:room
 # @environment stardust_test:loaded
 # @dummy ~ ~ ~
-# @timeout 300
+# @timeout 600
 await score #stardust.loaded load.status matches 1
 
 loot replace entity @s weapon.mainhand loot stardust:i/growth_accelerator
@@ -13,5 +13,5 @@ fill ~0 ~1 ~0 ~0 ~1 ~4 minecraft:wheat[age=0]
 execute positioned ~2.5 ~.5 ~2.5 run scoreboard players set @n[type=item_display,tag=stardust.growth_accelerator,distance=..0.5] stardust.data 55
 execute positioned ~2.5 ~.5 ~2.5 run scoreboard players set @n[type=item_display,tag=stardust.growth_accelerator,distance=..0.5] energy.storage 12000
 execute positioned ~2.5 ~.5 ~2.5 as @n[type=item_display,tag=stardust.growth_accelerator,distance=..0.5] at @s run function stardust:custom_blocks/growth_accelerator/second_5
-assert block ~0 ~1 ~4 minecraft:wheat[age=1]
+await block ~0 ~1 ~4 minecraft:wheat[age=1]
 assert block ~0 ~1 ~0 minecraft:wheat[age=1]

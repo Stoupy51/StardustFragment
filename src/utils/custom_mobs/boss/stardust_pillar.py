@@ -23,7 +23,7 @@ from ...common import STARFRAG_TEXT
 def main() -> None:
 	PILLAR_MAX_HEALTH: int = 500
 	ACTIVE_LIST: list[JsonDict] = create_gradient_text("Stardust Pillar (Active Shield)", "198534", "249d9f")
-	NO_SHIELD_LIST: list[JsonDict] = ACTIVE_LIST[:len("Stardust Pillar")]	# Shorten to just the name
+	NO_SHIELD_LIST: list[JsonDict] = ACTIVE_LIST[:len("Stardust Pillar")]  # Shorten to just the name
 	BOSSBAR_ACTIVE_SHIELD_TEXT: str = json.dumps(ACTIVE_LIST)
 	BOSSBAR_NO_SHIELD_TEXT: str = json.dumps(NO_SHIELD_LIST)
 	ns: str = Mem.ctx.project_id
@@ -243,11 +243,12 @@ execute if entity @s[tag={ns}.stardust_pillar] run function {ns}:mobs/stardust_p
 # Remove bossbar (from all players)
 bossbar set {ns}:stardust_pillar players
 
-# Reward nearby players
-loot give @a[distance=..96] loot {ns}:entities/stardust_pillar
-
 # End boss music (unless remaining boss)
 execute unless entity @e[tag=!{ns}.dying_model,tag={ns}.stardust_pillar] as @a[distance=..96] if score @s {ns}.boss_music > #global_second {ns}.data run stopsound @s record
+execute if score #vanished {ns}.data matches 1 run return 0
+
+# Reward nearby players
+loot give @a[distance=..96] loot {ns}:entities/stardust_pillar
 
 # Tellraw and playsound	# TODO: Add sound
 tellraw @a[distance=..96] ["",{STARFRAG_TEXT},{{"text":" The "}},{BOSSBAR_NO_SHIELD_TEXT},{{"text":" has been defeated!"}}]

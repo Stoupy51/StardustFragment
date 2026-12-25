@@ -64,7 +64,6 @@
 				30,
 				6
 			],
-			"shade": false,
 			"rotation": {
 				"angle": 45,
 				"axis": "y",
@@ -194,7 +193,6 @@
 				23,
 				6.5
 			],
-			"shade": false,
 			"rotation": {
 				"angle": -22.5,
 				"axis": "x",
@@ -221,7 +219,6 @@
 				20,
 				11.5
 			],
-			"shade": false,
 			"rotation": {
 				"angle": -22.5,
 				"axis": "x",

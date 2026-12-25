@@ -89,9 +89,6 @@ tag @s add itemio.container.hopper
 				itemio_content += f'{base} append value {{"Slot":{i}b,"mode":"both","allowed_side":{{"north":true,"south":true,"east":true,"west":true,"top":true,"bottom":true}}}}\n'
 			itemio_content += "function #itemio:calls/container/init\n"
 			write_function(f"{ns}:custom_blocks/{item}/destroy", f"""
-# ItemIO compatibility
-function #itemio:calls/container/destroy
-
 # If has force load module, stop force loading
 function {ns}:quarry/stop_force_load
 """, prepend=True)

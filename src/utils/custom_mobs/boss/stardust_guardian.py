@@ -153,6 +153,7 @@ execute if entity @s[tag={ns}.stardust_guardian] run function {ns}:mobs/stardust
 	write_function(f"{ns}:mobs/stardust_guardian/death", f"""
 # Remove bossbar (from all players)
 bossbar set {ns}:stardust_guardian players
+execute if score #vanished {ns}.data matches 1 run return 0
 
 # Reward nearby players
 loot give @a[distance=..50] loot {ns}:entities/stardust_guardian

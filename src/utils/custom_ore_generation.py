@@ -14,11 +14,11 @@ def setup_custom_ore_generation():
 		# Life Crystals
 		"life_crystal_block": [
 			CustomOreGeneration(
-				dimensions = ["minecraft:overworld", "minecraft:nether", "stardust:cavern"],
+				dimensions = ["minecraft:overworld", "minecraft:the_nether", "stardust:cavern"],
 				maximum_height = 50,
 				minimum_height = -32,
 				veins_per_region = 2.5,
-				vein_size_logic = 0.0,	# Single block veins
+				vein_size_logic = 0.0,  # Single block veins
 				provider=[*CustomOreGeneration.OVERWORLD_REPLACEABLES, *CustomOreGeneration.NETHER_REPLACEABLES],
 				placer_command=f"positioned ~ ~1 ~ if block ~ ~ ~ #minecraft:air unless block ~ ~-1 ~ lava run function {ns}:custom_blocks/life_crystal_block/place_main"
 			)

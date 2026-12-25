@@ -51,7 +51,10 @@ execute if score #second {ns}.data matches 0 unless entity @s[tag={ns}.dying_mod
 tag @s add {ns}.dim_checked
 
 # Switch case on dimension
-{"\n".join([f"execute if dimension {ns}:{dim} run return run function {ns}:mobs/convert/{dim}" for dim in ["cavern", "celestial", "stardust", "dungeon", "ultimate"]])}
+{"\n".join(
+	f"execute if dimension {ns}:{dim} run return run function {ns}:mobs/convert/{dim}"
+	for dim in ("cavern", "celestial", "stardust", "dungeon")
+)}
 """)
 
 	# Create model function
@@ -115,6 +118,11 @@ execute if score @s {ns}.hurt_time matches 0.. run scoreboard players remove @s 
 # Tag as dying model to avoid looping
 tag @s add {ns}.dying_model
 tag @s remove {ns}.mob_model
+
+# Peaceful removes monsters without killing them, which gives no boss reward
+execute store result score #difficulty {ns}.data run difficulty
+execute store success score #vanished {ns}.data if score #difficulty {ns}.data matches 0\
+ unless data storage {ns}:temp entity_data.Health
 
 # Set dyed color to red
 data modify entity @s item.components."minecraft:dyed_color" set value [1.0,0.5,0.5]

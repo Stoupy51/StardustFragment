@@ -20,8 +20,7 @@
 								"type": "minecraft:uniform",
 								"min": 25,
 								"max": 35
-							},
-							"treasure": true
+							}
 						}
 					]
 				},

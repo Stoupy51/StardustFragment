@@ -67,15 +67,15 @@ particle minecraft:enchant ~ ~ ~ 0.5 0.5 0.5 0.5 500
 # Grant visible advancement
 advancement grant @a[distance=..128] only {ns}:visible/adventure/stoup_army
 
-# Summon Stoupy at world surface
-execute positioned over world_surface run function {ns}:mobs/stoupy/summon
+# Summon Stoupy
+function {ns}:mobs/stoupy/summon
 
 # Summon 5 waves of ally wolves
-execute positioned over world_surface run function {ns}:mobs/stoupy/summon_wave
-execute positioned over world_surface run function {ns}:mobs/stoupy/summon_wave
-execute positioned over world_surface run function {ns}:mobs/stoupy/summon_wave
-execute positioned over world_surface run function {ns}:mobs/stoupy/summon_wave
-execute positioned over world_surface run function {ns}:mobs/stoupy/summon_wave
+function {ns}:mobs/stoupy/summon_wave
+function {ns}:mobs/stoupy/summon_wave
+function {ns}:mobs/stoupy/summon_wave
+function {ns}:mobs/stoupy/summon_wave
+function {ns}:mobs/stoupy/summon_wave
 """)
 
 	# Stoupy conversion
@@ -121,7 +121,9 @@ tag @s remove {ns}.new_mob
 """)  # noqa: E501
 
 	# Mob looping behavior
-	write_function(f"{ns}:mobs/loop/mob_second", f"execute if entity @s[tag={ns}.stoupy] run return run function {ns}:mobs/stoupy/second")
+	write_function(f"{ns}:mobs/loop/mob_second", f"""
+execute if entity @s[tag={ns}.stoupy] run return run function {ns}:mobs/stoupy/second
+""")
 
 	# Stoupy's looping behavior
 	write_function(f"{ns}:mobs/stoupy/second",
@@ -134,8 +136,9 @@ tag @s remove {ns}.update_health
 attribute @s minecraft:step_height base set 16.0
 effect give @s minecraft:jump_boost 10 4 true
 
-# Always on world surface
-execute positioned over world_surface run tp @s ~ ~ ~
+# Back to the surface when stuck in a block or fallen into the void, where the block test fails too
+execute store success score #free {ns}.data anchored eyes positioned ^ ^ ^ unless block ~ ~ ~ #bs.hitbox:is_full_cube_collision
+execute if score #free {ns}.data matches 0 run function {ns}:mobs/stoupy/rescue
 
 # Particles
 particle enchant ~ ~ ~ 2 2 2 0 10
@@ -148,6 +151,12 @@ execute store result bossbar {ns}:stoup_army value run data get entity @s Health
 # Glowing only if no players nearby
 data modify entity @s Glowing set value false
 execute unless entity @a[gamemode=!spectator,distance=..15] run data modify entity @s Glowing set value true
+""")
+
+	write_function(f"{ns}:mobs/stoupy/rescue", """
+# A column without any ground, as between End islands, has no surface: join the nearest player instead
+execute positioned over world_surface unless block ~ ~-1 ~ #minecraft:air run return run tp @s ~ ~ ~
+tp @s @p[gamemode=!spectator,distance=..200]
 """)
 
 	# Each time Stoupy is hurt, summon a wolf wave

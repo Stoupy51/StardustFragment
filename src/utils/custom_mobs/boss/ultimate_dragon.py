@@ -303,9 +303,13 @@ kill @e[tag={ns}.short_lived_entity,scores={{{ns}.data=5..}}]
 execute store result score #health {ns}.data run data get entity @s Health
 execute as @a[distance=..200] unless score @s {ns}.boss_music > #global_second {ns}.data at @s run function {ns}:mobs/ultimate_dragon/try_boss_music
 
-# Prevent entities to go too far away
-execute in {ns}:ultimate positioned 0 100 0 as @e[distance=256..1000] on vehicle run tp @s 0 100 0
-execute in {ns}:ultimate positioned 0 100 0 run tp @e[tag=!{ns}.portal_chunk,distance=256..1000] 0 100 0
+# Bring back players (with what they ride) and entities of the fight that go too far away
+execute in {ns}:ultimate positioned 0 100 0 as @a[distance=256..1000] on vehicle run tp @s 0 100 0
+execute in {ns}:ultimate positioned 0 100 0 run tp @a[distance=256..1000] 0 100 0
+{"\n".join(
+	f"execute in {ns}:ultimate positioned 0 100 0 run tp @e[tag={ns}.{tag},distance=256..1000] 0 100 0"
+	for tag in ("dragon", "short_lived_entity", "ultimate_poop")
+)}
 """)
 	write_function(f"{ns}:mobs/ultimate_dragon/schedule_tick", f"""
 # Decrease tick counter and run tick function
